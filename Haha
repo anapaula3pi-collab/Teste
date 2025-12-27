@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lulacoin Casino</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #0f0f0f;
+    color: white;
+    margin: 0;
+    padding: 10px;
+    text-align: center;
+}
+h1 { color: gold; }
+button, input {
+    width: 100%;
+    padding: 15px;
+    margin: 5px 0;
+    font-size: 18px;
+    border-radius: 8px;
+    border: none;
+}
+button { background: #1f8ef1; color: white; }
+.card {
+    background: #1c1c1c;
+    padding: 15px;
+    border-radius: 10px;
+}
+.dev {
+    background: crimson !important;
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="titulo">🎰 Lulacoin Casino</h1>
+
+<div class="card">
+    💰 Saldo: <span id="saldo">500</span> Lulacoins
+    <input id="aposta" type="number" placeholder="Valor da aposta">
+</div>
+
+<div class="card">
+    <button onclick="caca()">🎰 Caça-níquel</button>
+    <button onclick="dados()">🎲 Dados</button>
+    <button onclick="carta()">🃏 Carta alta</button>
+    <button onclick="roleta()">🎡 Roleta</button>
+    <button onclick="loja()">🛒 Loja</button>
+    <button onclick="stats()">📊 Estatísticas</button>
+</div>
+
+<div class="card">
+    <p id="msg">Boa sorte 🍀</p>
+</div>
+
+<script>
+let saldo = 500;
+let jogos = 0;
+let vitorias = 0;
+let bonus = false;
+let dev = false;
+let clicks = 0;
+
+// ===== SEGREDO =====
+document.getElementById("titulo").onclick = () => {
+    clicks++;
+    if (clicks === 5) {
+        dev = true;
+        alert("🕵️‍♂️ MODO DESENVOLVEDOR ATIVADO");
+        msg.innerText = "🔥 DEV MODE ON";
+    }
+};
+
+function atualizar() {
+    saldoEl.innerText = saldo;
+}
+
+const saldoEl = document.getElementById("saldo");
+const msg = document.getElementById("msg");
+
+function aposta() {
+    let v = Number(document.getElementById("aposta").value);
+    if (dev) return v || 0;
+    if (v <= 0 || v > saldo) return null;
+    return v;
+}
+
+function caca() {
+    let a = aposta(); if (a === null) return;
+    jogos++;
+    let s = ["🍒","🍋","⭐","💎"];
+    let r = s.map(()=>s[Math.floor(Math.random()*4)]);
+    if (r[0]==r[1] && r[1]==r[2]) {
+        let g = a * (bonus || dev ? 10 : 4);
+        saldo += g; vitorias++;
+        msg.innerText = `🎉 ${r.join(" ")} +${g}`;
+    } else {
+        saldo -= a;
+        msg.innerText = `😢 ${r.join(" ")}`;
+    }
+    atualizar();
+}
+
+function dados() {
+    let a = aposta(); if (a === null) return;
+    jogos++;
+    let j = Math.ceil(Math.random()*6);
+    let c = dev ? 1 : Math.ceil(Math.random()*6);
+    if (j >= c) {
+        saldo += a * 2; vitorias++;
+        msg.innerText = `🎲 ${j} x ${c} GANHOU`;
+    } else {
+        saldo -= a;
+        msg.innerText = `🎲 ${j} x ${c} PERDEU`;
+    }
+    atualizar();
+}
+
+function carta() {
+    let a = aposta(); if (a === null) return;
+    jogos++;
+    let j = dev ? 13 : Math.ceil(Math.random()*13);
+    let c = Math.ceil(Math.random()*13);
+    if (j >= c) {
+        saldo += a * 2; vitorias++;
+        msg.innerText = `🃏 ${j} x ${c} GANHOU`;
+    } else {
+        saldo -= a;
+        msg.innerText = `🃏 ${j} x ${c} PERDEU`;
+    }
+    atualizar();
+}
+
+function roleta() {
+    let a = aposta(); if (a === null) return;
+    jogos++;
+    saldo += a * (dev ? 5 : -1);
+    msg.innerText = dev ? "🎡 DEV WIN" : "🎡 Roleta rodada";
+    atualizar();
+}
+
+function loja() {
+    if (dev) {
+        bonus = true;
+        saldo += 99999;
+        msg.innerText = "🛒 DEV SHOP FULL";
+    } else if (saldo >= 200) {
+        saldo -= 200;
+        bonus = true;
+        msg.innerText = "✨ Bônus ativado";
+    }
+    atualizar();
+}
+
+function stats() {
+    alert(`Jogos: ${jogos}\nVitórias: ${vitorias}\nDEV: ${dev}`);
+}
+</script>
+
+</body>
+</html>
